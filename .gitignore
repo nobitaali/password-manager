@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+*.log
+
+# NOTE: vault.txt SENGAJA TIDAK di-ignore — itu file backup terenkripsi
+# yang memang dimaksudkan untuk di-commit. Jangan tambahkan vault.txt di sini.

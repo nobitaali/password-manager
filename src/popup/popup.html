@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Local Password Vault</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Vault</h1>
+      <button id="lockBtn" hidden>Lock</button>
+    </header>
+
+    <section id="setupView" hidden>
+      <p>Set up your master password. <strong>If you forget it, vault is unrecoverable.</strong></p>
+      <input type="password" id="setupPwd" placeholder="Master password" autocomplete="new-password" />
+      <input type="password" id="setupPwd2" placeholder="Confirm master password" autocomplete="new-password" />
+      <button id="setupBtn">Create vault</button>
+      <p class="error" id="setupErr"></p>
+      <p class="hint">Sudah punya <code>vault.txt</code>? Pilih file di bawah untuk restore.</p>
+      <input type="file" id="setupImportFile" accept=".txt,.json,application/json,text/plain" />
+    </section>
+
+    <section id="importBundledView" hidden>
+      <p>Ditemukan <code>vault.txt</code> di folder extension. Masukkan master password untuk restore.</p>
+      <input type="password" id="importPwd" placeholder="Master password" autocomplete="current-password" />
+      <button id="importBtn">Restore from vault.txt</button>
+      <button id="importSkipBtn" class="secondary">Skip (buat vault baru)</button>
+      <p class="error" id="importErr"></p>
+    </section>
+
+    <section id="unlockView" hidden>
+      <input type="password" id="unlockPwd" placeholder="Master password" autocomplete="current-password" />
+      <button id="unlockBtn">Unlock</button>
+      <p class="error" id="unlockErr"></p>
+    </section>
+
+    <section id="mainView" hidden>
+      <div class="search-row">
+        <input type="search" id="search" placeholder="Search..." />
+        <button id="addBtn">+ Add</button>
+        <button id="exportBtn" class="secondary" title="Download vault.txt">Export</button>
+      </div>
+      <div id="currentSiteHint" class="hint"></div>
+      <ul id="entryList"></ul>
+    </section>
+
+    <section id="formView" hidden>
+      <h2 id="formTitle">Add entry</h2>
+      <input type="hidden" id="entryId" />
+      <label>Site URL<input type="text" id="fUrl" placeholder="https://github.com" /></label>
+      <label>Title<input type="text" id="fTitle" placeholder="GitHub" /></label>
+      <label>Email<input type="email" id="fEmail" autocomplete="off" /></label>
+      <label>Username<input type="text" id="fUsername" autocomplete="off" /></label>
+      <label>Password
+        <div class="pwd-row">
+          <input type="password" id="fPassword" autocomplete="off" />
+          <button type="button" id="genBtn" title="Generate">Gen</button>
+          <button type="button" id="togglePwd" title="Show/Hide">Show</button>
+        </div>
+      </label>
+      <label>Notes<textarea id="fNotes" rows="2"></textarea></label>
+      <div class="form-actions">
+        <button id="saveBtn">Save</button>
+        <button id="cancelBtn" class="secondary">Cancel</button>
+        <button id="deleteBtn" class="danger" hidden>Delete</button>
+      </div>
+      <p class="error" id="formErr"></p>
+    </section>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

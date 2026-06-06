@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Local Password Vault",
+  "version": "0.1.0",
+  "description": "Local-only password manager. Vault encrypted with AES-GCM, key derived from master password via PBKDF2.",
+  "permissions": ["storage", "clipboardWrite", "activeTab", "scripting", "tabs", "alarms"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Local Password Vault",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
