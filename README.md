@@ -1,6 +1,10 @@
 # Local Password Vault — Chrome Extension
 
+> ⚠️ **DISCLAIMER:** Personal / educational project. **NOT security-audited.** Untuk credential serius (bank, kerja, dll.) gunakan password manager profesional seperti [1Password](https://1password.com) atau [Bitwarden](https://bitwarden.com). Penulis tidak bertanggung jawab atas kehilangan data atau kebocoran.
+
 Password manager lokal (offline) untuk Chrome. Vault dienkripsi AES-GCM dengan kunci diturunkan dari **master password** via PBKDF2-SHA256 (250.000 iterasi). Tidak ada cloud sync. Tidak ada tracking. Data hanya di `chrome.storage.local` di laptop Anda.
+
+License: [MIT](LICENSE)
 
 ## Fitur
 
@@ -89,7 +93,7 @@ Karena `chrome.storage.local` ikut hilang kalau Chrome di-reset / device baru, v
 
 1. Clone repo Anda dari GitHub ke lokasi mana saja, misal:
    ```bash
-   git clone https://github.com/<user>/chrome-password-manager ~/Documents/chrome-password-manager
+   git clone https://github.com/nobitaali/password-manager ~/Documents/chrome-password-manager
    ```
 2. `chrome://extensions/` → Developer mode → **Load unpacked** → pilih folder hasil clone.
 3. Klik icon extension → popup otomatis mendeteksi `vault.txt` dan menampilkan view **Restore from vault.txt**.
